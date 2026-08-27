@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Photography Portfolio - JavaScript Styles & Animations</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f7ff;
+margin:0;
+text-align:center;
+transition:0.8s;
+}
+
+header{
+background:linear-gradient(90deg,#6a11cb,#2575fc);
+color:white;
+padding:25px;
+}
+
+#clock{
+font-size:35px;
+font-weight:bold;
+color:#ffeb3b;
+}
+
+section{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:15px;
+box-shadow:0px 0px 15px gray;
+}
+
+button{
+padding:10px 20px;
+background:#2575fc;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:#0d47a1;
+}
+
+#photoText{
+font-size:22px;
+font-weight:bold;
+}
+
+#container{
+width:700px;
+height:150px;
+background:#ddd;
+position:relative;
+margin:auto;
+overflow:hidden;
+}
+
+#camera{
+width:120px;
+position:absolute;
+left:0;
+top:20px;
+}
+
+table{
+width:80%;
+margin:auto;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid black;
+padding:10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<h1>📸 Photography Portfolio Studio</h1>
+
+<h2 id="clock"></h2>
+
+</header>
+
+<section>
+
+<h2>Change Photography Text Style</h2>
+
+<p id="photoText">
+Capture Every Moment • Preserve Every Memory
+</p>
+
+<button onclick="changeStyle()">
+Change Style
+</button>
+
+</section>
+
+<section>
+
+<h2>Show / Hide Photography Message</h2>
+
+<p id="msg">
+Welcome to Our Professional Photography Studio
+</p>
+
+<button onclick="showText()">
+Show
+</button>
+
+<button onclick="hideText()">
+Hide
+</button>
+
+</section>
+
+<section>
+
+<h2>Mouse Event Example</h2>
+
+<p id="para1"
+onmouseover="incSize()"
+onmouseout="decSize()">
+
+Move mouse here to Zoom Text
+
+</p>
+
+</section>
+
+<section>
+
+<h2>Camera Animation</h2>
+
+<div id="container">
+
+<img id="camera"
+src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png">
+
+</div>
+
+<br>
+
+<button onclick="moveCamera()">
+Move Camera
+</button>
+
+</section>
+
+<section>
+
+<h2>Photography Team Details</h2>
+
+<table id="studentTable">
+
+<tr>
+<th>Name</th>
+<th>Register No</th>
+<th>Birth Year</th>
+<th>Category</th>
+</tr>
+
+</table>
+
+</section>
+
+<script>
+
+function displayTime(){
+
+var d=new Date();
+
+var time=
+d.getHours()+":"+
+d.getMinutes()+":"+
+d.getSeconds();
+
+document.getElementById("clock").innerHTML=time;
+}
+
+setInterval(displayTime,1000);
+
+function randomBackground(){
+
+var red=Math.floor(Math.random()*255);
+var green=Math.floor(Math.random()*255);
+var blue=Math.floor(Math.random()*255);
+
+var color="rgb("+red+","+green+","+blue+")";
+
+document.body.style.backgroundColor=color;
+}
+
+setInterval(randomBackground,30000);
+
+function changeStyle(){
+
+let text=document.getElementById("photoText");
+
+text.style.color="blue";
+text.style.fontSize="35px";
+text.style.backgroundColor="yellow";
+text.style.padding="10px";
+}
+
+function hideText(){
+
+document.getElementById("msg").style.display="none";
+}
+
+function showText(){
+
+document.getElementById("msg").style.display="block";
+}
+
+function incSize(){
+
+document.getElementById("para1").style.fontSize="30px";
+}
+
+function decSize(){
+
+document.getElementById("para1").style.fontSize="20px";
+}
+
+function moveCamera(){
+
+let img=document.getElementById("camera");
+
+let pos=0;
+
+let id=setInterval(frame,10);
+
+function frame(){
+
+if(pos==550){
+
+clearInterval(id);
+
+}
+else{
+
+pos++;
+
+img.style.left=pos+"px";
+
+}
+}
+
+}
+
+class Photographer{
+
+constructor(name){
+
+this.name=name;
+}
+
+show(){
+
+return this.name;
+
+}
+
+}
+
+var team=[
+
+{
+name:"Moksha",
+reg:"URK24CS001",
+year:2005
+},
+
+{
+name:"Reddy",
+reg:"URK24CS002",
+year:2004
+},
+
+{
+name:"David",
+reg:"URK24CS003",
+year:1998
+}
+
+];
+
+var table=document.getElementById("studentTable");
+
+for(var i=0;i<team.length;i++){
+
+var row=table.insertRow();
+
+row.insertCell(0).innerHTML=team[i].name;
+
+row.insertCell(1).innerHTML=team[i].reg;
+
+row.insertCell(2).innerHTML=team[i].year;
+
+if(team[i].year<2000)
+row.insertCell(3).innerHTML="Before 2000";
+else
+row.insertCell(3).innerHTML="After 2000";
+
+}
+
+</script>
+
+</body>
+</html>
